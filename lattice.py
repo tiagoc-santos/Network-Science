@@ -46,11 +46,8 @@ class OriginalLattice:
             if (i + 1) % self.n == 0:
                 print()
 
+    def show(self):
+        import matplotlib.pyplot as plt
 
-o = OriginalLattice(5, 5)
-G = o.graph
-
-# import matplotlib.pyplot as plt
-# nx.draw(G)
-# plt.show()
-
+        plt.imshow([[self.graph.nodes[j * self.n + i]["agent"].color for j in range(self.m)] for i in range(self.n)])
+        plt.show()

@@ -99,5 +99,3 @@ class SchellingModel:
         nodes = list(self.occupied)
         for node in nodes:
             self.agentDecision(node)
-
-        
