@@ -1,0 +1,56 @@
+import networkx as nx
+from agent import NoneAgent
+
+def neighbours(i_, j_, n, m):
+    ij_ = j_ * n + i_
+
+    def generate_neighbours(i, j):
+        ij = j * n + i
+        '''The 3 x 3 Moore neighbourhood in cartesian coordinates'''
+        if i > 0:
+            yield (i-1, j)
+            if j < m - 1:
+                yield (i-1, j+1)
+            if j > 0:
+                yield (i-1, j-1)
+        if i < n - 1:
+            yield (i+1, j)
+            if j < m - 1:
+                yield (i+1, j+1)
+            if j > 0:
+                yield (i+1, j-1)
+        if j > 0:
+            yield (i, j-1)
+        if j < m - 1:
+            yield (i, j+1)
+
+    def generate_neighbours_twice(i, j):
+        '''The 5 x 5 Moore neighbourhood in cartesian coordinates'''
+        for ii, jj in generate_neighbours(i, j):
+            yield from generate_neighbours(ii, jj)
+
+    return {j * n + i for i, j in generate_neighbours_twice(i_, j_) if (i, j) != (i_, j_)}
+
+
+class OriginalLattice:
+    def __init__(self, n, m):
+        self.n = n
+        self.m = m
+        self.graph = nx.Graph()
+        self.graph.add_nodes_from((i, { "agent": NoneAgent, "color": "green" }) for i in range(n*m))
+        self.graph.add_edges_from((j * n + i, x) for i in range(n) for j in range(m) for x in neighbours(i, j, n, m))
+
+    def print(self):
+        for i in range(self.n*self.m):
+            print(self.graph.nodes[i]["agent"].color, end=' ')
+            if (i + 1) % self.n == 0:
+                print()
+
+
+o = OriginalLattice(5, 5)
+G = o.graph
+
+# import matplotlib.pyplot as plt
+# nx.draw(G)
+# plt.show()
+
