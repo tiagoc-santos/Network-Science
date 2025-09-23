@@ -3,7 +3,6 @@ class NoneAgent:
         return True
 
 NoneAgent.color = 0
-NoneAgent.location = None
 NoneAgent.tolerance = 1
 
 class Agent:
@@ -17,7 +16,7 @@ class Agent:
         # List of neighbour's agent colors
         # neighbours = [ x.agent.color for x in node.local_neighbourhood() if x.agent is not NoneAgent ]
 
-        # Despite not being mentioned in the paper, in the paper's code,
+        # Despite not being mentioned in the paper, in the paper's implementation,
         # an agent is unhappy if it has no neighbours
         if len(neighbours) == 0:
             return False

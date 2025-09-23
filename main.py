@@ -1,21 +1,20 @@
 from agent import *
-from lattice import OriginalLattice
+from network.lattice import OriginalLattice
 from model import *
+from populator import *
 
 Z = 25
-
-network = OriginalLattice(10, 10)
+N = 20
+M = 20
+network = OriginalLattice(N, M)
 
 model = SchellingModel(network.graph, Z)
 
-model.placeAgent(1, Agent(1, 0.5))
-model.placeAgent(50, Agent(1, 0.5))
-model.placeAgent(10, Agent(1, 0.5))
+populator = Populator(.75, .37, 2, N*M, 2)
 
+def iterateAndshow(i):
+    for _ in range(i):
+        model.iterate(populator)
+    network.show()
 
-network.print()
-
-def iterateAndPrint():
-    model.iterate()
-    network.print()
-
+iterateAndshow(57)
