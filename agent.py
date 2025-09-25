@@ -1,17 +1,19 @@
 class NoneAgent:
-    def satisfaction(node = None):
+    def satisfaction(node=None):
         return True
 
+
 NoneAgent.color = 0
-NoneAgent.tolerance = 1
+NoneAgent.tolerance = -1
+
 
 class Agent:
     def __init__(self, color, tolerance):
         self.color = color
-        self.tolerance = tolerance # Minimum percentage of same color neighbours
+        self.tolerance = tolerance  # Minimum percentage of same color neighbours
 
     def isSatisfied(self, neighbours):
-        '''Calculate whether a node is satisfied with a given set of neighbour Agents'''
+        """Calculate whether a node is satisfied with a given set of neighbour Agents"""
 
         # List of neighbour's agent colors
         # neighbours = [ x.agent.color for x in node.local_neighbourhood() if x.agent is not NoneAgent ]

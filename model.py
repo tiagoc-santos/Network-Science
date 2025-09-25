@@ -3,50 +3,60 @@ import random
 
 TOLERANCE_MAX = 0.95
 TOLERANCE_MIN = 0.05
-TOLERANCE_DELTA = 0.1
+TOLERANCE_DELTA = 0.001
 SATISFIED_MOVE_P = 0.01
 
+
 class SchellingModel:
-    def __init__(self, graph, z):
-        self.graph = graph
-        self.vacant = list(graph.nodes)
+    def __init__(self, network, z):
+        self.network = network
+        self.graph = network.graph
+        self.vacant = list(self.graph.nodes)
         self.occupied = []
+        self.neighbourAgents = []
+        self.agents = [NoneAgent for i in self.graph.nodes]
         self.z = z
         self.t = 0
 
     def chooseVacantSites(self, z):
-        '''RandomlyChooseVacantSites(z)'''
+        """RandomlyChooseVacantSites(z)"""
         return random.sample(self.vacant, z)
 
     def placeAgent(self, node, agent):
-        '''Place agent in node'''
+        """Place agent in node"""
         self.vacant.remove(node)
         self.occupied.append(node)
-        self.graph.nodes[node]['agent'] = agent
+        self.agents[node] = agent
 
     def removeAgent(self, node):
-        '''Remove agent from node'''
+        """Remove agent from node"""
         self.vacant.append(node)
         self.occupied.remove(node)
-        self.graph.nodes[node]['agent'] = NoneAgent
+        self.agents[node] = NoneAgent
 
-    def neighbourAgents(self, node):
-        '''List of adjacent agents'''
-        return [ 
-            self.graph.nodes[n]["agent"] for n in self.graph[node] 
-            if self.graph.nodes[n]["agent"] is not NoneAgent
+    def getAgent(self, node):
+        return self.agents[node]
+
+    def computeNeighbourAgents(self):
+        self.neighbourAgents = [
+            [
+                self.agents[n]
+                for n in self.graph[node]
+                if self.agents[n] is not NoneAgent
+            ]
+            for node in self.graph.nodes
         ]
 
     def agentMove(self, node):
-        '''Algorithm 1 Movement rule for agent node'''
+        """Algorithm 1 Movement rule for agent node"""
 
-        agent = self.graph.nodes[node]["agent"]
+        agent = self.agents[node]
 
         # Choose randomly Z vacant candidate locations
         l = self.chooseVacantSites(min(self.z, len(self.vacant)))
 
         # Check if candidate locations fit satisfaction criteria
-        l_ = [n for n in l if agent.isSatisfied(self.neighbourAgents(n))]
+        l_ = [n for n in l if agent.isSatisfied(self.neighbourAgents[n])]
 
         if len(l_) == 0:
             # Agent found no fit locations
@@ -58,11 +68,11 @@ class SchellingModel:
         self.placeAgent(new_node, agent)
 
     def agentDecision(self, node):
-        '''Algorithm 2 Decision rule for agent in node'''
+        """Algorithm 2 Decision rule for agent in node"""
 
-        agent = self.graph.nodes[node]["agent"]
+        agent = self.agents[node]
 
-        neighbours = self.neighbourAgents(node)
+        neighbours = self.neighbourAgents[node]
 
         satisfied = agent.isSatisfied(neighbours)
 
@@ -71,11 +81,11 @@ class SchellingModel:
             if satisfied:
                 # Increase tolerance if agent is happy
                 # print("Agent is satisfied")
-                agent.tolerance = min(agent.tolerance+TOLERANCE_DELTA, TOLERANCE_MAX)
+                agent.tolerance = min(agent.tolerance + TOLERANCE_DELTA, TOLERANCE_MAX)
         else:
             # Tolerance decreases if neighbourhood is same color as agent
             # print("Agent is in segregated neighbourhood")
-            agent.tolerance = max(agent.tolerance-TOLERANCE_DELTA, TOLERANCE_MIN)
+            agent.tolerance = max(agent.tolerance - TOLERANCE_DELTA, TOLERANCE_MIN)
 
         # Why is this different than the pseudocode? The only pratical differences
         # is that agents with no other-color neighbours will still randomly move,
@@ -83,7 +93,6 @@ class SchellingModel:
         if satisfied:
             # Increase tolerance if agent is happy
             # print("Agent is satisfied")
-            agent.tolerance = min(agent.tolerance+TOLERANCE_DELTA, TOLERANCE_MAX)
             if random.random() <= SATISFIED_MOVE_P:
                 # print("Agent is satisfied")
                 # There's a chance satisfied agents still move
@@ -97,10 +106,20 @@ class SchellingModel:
     def iterate(self, populator):
         self.t += 1
 
-        populator.iterate(self)
+        migration = populator.iterate(self)
+
+        self.computeNeighbourAgents()
 
         # We are copying instead of iterating because
         # this list will be modified during execution
         nodes = list(self.occupied)
         for node in nodes:
             self.agentDecision(node)
+
+        return migration
+
+    def print(self):
+        self.network.print(self.agents)
+
+    def show(self):
+        self.network.show(self.agents)

@@ -2,35 +2,38 @@ import networkx as nx
 from agent import NoneAgent
 import matplotlib.pyplot as plt
 
+
 def neighbours(i_, j_, n, m):
     ij_ = j_ * n + i_
 
     def generate_neighbours(i, j):
         ij = j * n + i
-        '''The 3 x 3 Moore neighbourhood in cartesian coordinates'''
+        """The 3 x 3 Moore neighbourhood in cartesian coordinates"""
         if i > 0:
-            yield (i-1, j)
+            yield (i - 1, j)
             if j < m - 1:
-                yield (i-1, j+1)
+                yield (i - 1, j + 1)
             if j > 0:
-                yield (i-1, j-1)
+                yield (i - 1, j - 1)
         if i < n - 1:
-            yield (i+1, j)
+            yield (i + 1, j)
             if j < m - 1:
-                yield (i+1, j+1)
+                yield (i + 1, j + 1)
             if j > 0:
-                yield (i+1, j-1)
+                yield (i + 1, j - 1)
         if j > 0:
-            yield (i, j-1)
+            yield (i, j - 1)
         if j < m - 1:
-            yield (i, j+1)
+            yield (i, j + 1)
 
     def generate_neighbours_twice(i, j):
-        '''The 5 x 5 Moore neighbourhood in cartesian coordinates'''
+        """The 5 x 5 Moore neighbourhood in cartesian coordinates"""
         for ii, jj in generate_neighbours(i, j):
             yield from generate_neighbours(ii, jj)
 
-    return {j * n + i for i, j in generate_neighbours_twice(i_, j_) if (i, j) != (i_, j_)}
+    return {
+        j * n + i for i, j in generate_neighbours_twice(i_, j_) if (i, j) != (i_, j_)
+    }
 
 
 class OriginalLattice:
@@ -38,21 +41,34 @@ class OriginalLattice:
         self.n = n
         self.m = m
         self.graph = nx.Graph()
-        self.graph.add_nodes_from((i, { "agent": NoneAgent }) for i in range(n*m))
-        self.graph.add_edges_from((j * n + i, x) for i in range(n) for j in range(m) for x in neighbours(i, j, n, m))
+        self.graph.add_nodes_from(i for i in range(n * m))
+        self.graph.add_edges_from(
+            (j * n + i, x)
+            for i in range(n)
+            for j in range(m)
+            for x in neighbours(i, j, n, m)
+        )
 
-    def print(self):
-        for i in range(self.n*self.m):
-            print(self.graph.nodes[i]["agent"].color, end=' ')
+    def print(self, agents):
+        for i in range(self.n * self.m):
+            print(agents[i].color, end=" ")
             if (i + 1) % self.n == 0:
-                print() # Newline
+                print()  # Newline
 
-    def show(self):
-
+    def show(self, agents):
         fig, axes = plt.subplots(1, 2, figsize=(12, 5))  # 1 row, 2 columns
-        
-        axes[0].imshow([[self.graph.nodes[j * self.n + i]["agent"].color for j in range(self.m)] for i in range(self.n)])
-        axes[1].imshow([[self.graph.nodes[j * self.n + i]["agent"].tolerance for j in range(self.m)] for i in range(self.n)])
+
+        axes[0].imshow(
+            [
+                [agents[j * self.n + i].color for j in range(self.m)]
+                for i in range(self.n)
+            ]
+        )
+        axes[1].imshow(
+            [
+                [agents[j * self.n + i].tolerance for j in range(self.m)]
+                for i in range(self.n)
+            ]
+        )
 
         plt.show()
-

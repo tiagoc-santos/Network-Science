@@ -4,17 +4,21 @@ from model import *
 from populator import *
 
 Z = 25
-N = 20
-M = 20
+N = 50
+M = 50
 network = OriginalLattice(N, M)
 
-model = SchellingModel(network.graph, Z)
+model = SchellingModel(network, Z)
 
-populator = Populator(.75, .37, 2, N*M, 2)
+populator = Populator(0.75, 0.37, 5, N * M, 2)
+
 
 def iterateAndshow(i):
     for _ in range(i):
         model.iterate(populator)
-    network.show()
+    #     if model.iterate(populator):
+    #         model.show()
+    # model.show()
 
-iterateAndshow(57)
+
+iterateAndshow(1000)
