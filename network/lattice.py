@@ -2,7 +2,6 @@ import networkx as nx
 from agent import NoneAgent
 import matplotlib.pyplot as plt
 
-
 def neighbours(i_, j_, n, m):
     ij_ = j_ * n + i_
 
@@ -35,7 +34,6 @@ def neighbours(i_, j_, n, m):
         j * n + i for i, j in generate_neighbours_twice(i_, j_) if (i, j) != (i_, j_)
     }
 
-
 class OriginalLattice:
     def __init__(self, n, m):
         self.n = n
@@ -55,7 +53,7 @@ class OriginalLattice:
             if (i + 1) % self.n == 0:
                 print()  # Newline
 
-    def show(self, agents):
+    def plot(self, agents):
         fig, axes = plt.subplots(1, 2, figsize=(12, 5))  # 1 row, 2 columns
 
         axes[0].imshow(
@@ -71,4 +69,12 @@ class OriginalLattice:
             ]
         )
 
+    def show(self, agents):
+        self.plot(agents)
         plt.show()
+        plt.close()
+
+    def savefig(self, agents, path):
+        self.plot(agents)
+        plt.savefig(path)
+        plt.close()

@@ -13,7 +13,7 @@ class SchellingModel:
         self.graph = network.graph
         self.vacant = list(self.graph.nodes)
         self.occupied = []
-        self.neighbourAgents = []
+        self.neighbourAgentsList = []
         self.agents = [NoneAgent for i in self.graph.nodes]
         self.z = z
         self.t = 0
@@ -34,18 +34,12 @@ class SchellingModel:
         self.occupied.remove(node)
         self.agents[node] = NoneAgent
 
-    def getAgent(self, node):
-        return self.agents[node]
-
-    def computeNeighbourAgents(self):
-        self.neighbourAgents = [
-            [
+    def neighbourAgents(self, node):
+        return [
                 self.agents[n]
                 for n in self.graph[node]
                 if self.agents[n] is not NoneAgent
             ]
-            for node in self.graph.nodes
-        ]
 
     def agentMove(self, node):
         """Algorithm 1 Movement rule for agent node"""
@@ -56,7 +50,7 @@ class SchellingModel:
         l = self.chooseVacantSites(min(self.z, len(self.vacant)))
 
         # Check if candidate locations fit satisfaction criteria
-        l_ = [n for n in l if agent.isSatisfied(self.neighbourAgents[n])]
+        l_ = [n for n in l if agent.isSatisfied(self.neighbourAgents(n))]
 
         if len(l_) == 0:
             # Agent found no fit locations
@@ -72,7 +66,7 @@ class SchellingModel:
 
         agent = self.agents[node]
 
-        neighbours = self.neighbourAgents[node]
+        neighbours = self.neighbourAgents(node)
 
         satisfied = agent.isSatisfied(neighbours)
 
@@ -108,8 +102,6 @@ class SchellingModel:
 
         migration = populator.iterate(self)
 
-        self.computeNeighbourAgents()
-
         # We are copying instead of iterating because
         # this list will be modified during execution
         nodes = list(self.occupied)
@@ -123,3 +115,6 @@ class SchellingModel:
 
     def show(self):
         self.network.show(self.agents)
+
+    def savefig(self, path):
+        self.network.savefig(self.agents, path)

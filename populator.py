@@ -28,7 +28,7 @@ class Populator:
         maxNeighbours = 0
 
         for node in model.vacant:
-            neighbours = model.neighbourAgents[node]
+            neighbours = model.neighbourAgents(node)
             g = sum(1 for n in neighbours if n.color == self.color)
 
             if g > maxNeighboursSameColor:
@@ -61,7 +61,7 @@ class Populator:
         maxDensity = 0
 
         for p in vacantNeighbours:
-            d = len(model.neighbourAgents[p]) / len(model.graph[p])
+            d = len(model.neighbourAgents(p)) / len(model.graph[p])
 
             if d > maxDensity:
                 maxDensity = d
@@ -100,6 +100,6 @@ class Populator:
             print("Migration at t=", model.t)
             for n in self.migrantLocations(self.focalPoint(model), model):
                 model.placeAgent(n, Agent(self.color, 0.95))
-            # self.color += 1
+            self.color += 1
             return True
         return False
