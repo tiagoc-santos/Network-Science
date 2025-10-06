@@ -56,18 +56,21 @@ class OriginalLattice:
     def plot(self, agents):
         fig, axes = plt.subplots(1, 2, figsize=(12, 5))  # 1 row, 2 columns
 
-        axes[0].imshow(
+        im1= axes[0].imshow(
             [
                 [agents[j * self.n + i].color for j in range(self.m)]
                 for i in range(self.n)
             ]
         )
-        axes[1].imshow(
+        fig.colorbar(im1, ax=axes[0])
+
+        im2= axes[1].imshow(
             [
                 [agents[j * self.n + i].tolerance for j in range(self.m)]
                 for i in range(self.n)
-            ]
+            ], vmin=0.0, vmax=1.0
         )
+        fig.colorbar(im2, ax=axes[1])
 
     def show(self, agents):
         self.plot(agents)

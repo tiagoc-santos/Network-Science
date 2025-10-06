@@ -5,6 +5,9 @@ pkgs.mkShell {
   name = "python-dev-env";
 
   buildInputs = with pkgs; [
+    jdk8
+    eclipses.eclipse-java
+
     (python313.withPackages(ps: with ps; [
       # multiprocess
       networkx

@@ -13,10 +13,12 @@ class SchellingModel:
         self.graph = network.graph
         self.vacant = list(self.graph.nodes)
         self.occupied = []
-        self.neighbourAgentsList = []
         self.agents = [NoneAgent for i in self.graph.nodes]
         self.z = z
         self.t = 0
+        self.pastData = {
+            "tolerance": [],
+        }
 
     def chooseVacantSites(self, z):
         """RandomlyChooseVacantSites(z)"""
@@ -75,11 +77,11 @@ class SchellingModel:
             if satisfied:
                 # Increase tolerance if agent is happy
                 # print("Agent is satisfied")
-                agent.tolerance = min(agent.tolerance + TOLERANCE_DELTA, TOLERANCE_MAX)
+                agent.tolerance = max(agent.tolerance - TOLERANCE_DELTA, TOLERANCE_MIN)
         else:
             # Tolerance decreases if neighbourhood is same color as agent
             # print("Agent is in segregated neighbourhood")
-            agent.tolerance = max(agent.tolerance - TOLERANCE_DELTA, TOLERANCE_MIN)
+            agent.tolerance = min(agent.tolerance + TOLERANCE_DELTA, TOLERANCE_MAX)
 
         # Why is this different than the pseudocode? The only pratical differences
         # is that agents with no other-color neighbours will still randomly move,
@@ -108,6 +110,18 @@ class SchellingModel:
         for node in nodes:
             self.agentDecision(node)
 
+        # Calculate mean tolerance for each color
+        tolerances = {
+            1: [],
+            2: []
+        }
+    
+        for node in self.occupied:
+            agent = self.agents[node]
+            tolerances.setdefault(agent.color, []).append(agent.tolerance)
+
+        self.pastData["tolerance"].append(tolerances)
+
         return migration
 
     def print(self):
@@ -118,3 +132,18 @@ class SchellingModel:
 
     def savefig(self, path):
         self.network.savefig(self.agents, path)
+
+    def dataToCSV(self, path):
+        with open(path, "w") as file:
+            colors = self.pastData["tolerance"][-1].keys()
+            for c in colors:
+                file.write(f"Tolerance for color {c},")
+            file.write("\n")
+
+            for line in self.pastData["tolerance"]:
+                for c in colors:
+                    if c in line:
+                        file.write(":".join([f"{t:.3f}" for t in line[c]]))
+                    file.write(",")
+                file.write("\n")
+

@@ -9,7 +9,7 @@ M = 50
 
 model = SchellingModel(OriginalLattice(N, M), Z)
 
-populator = Populator(0.75, 0.5, 5, N * M, 2)
+populator = Populator(0.90, 0.25, 4, N * M, 2)
 
 import os
 
@@ -24,11 +24,10 @@ run = f"runs/run{run:03d}"
 
 os.makedirs(run)
 
-
-def iterateAndshow(n, interval):
+def iterateAndshow(n, interval=0):
     for i in range(n):
         model.iterate(populator)
-        if i % interval == 0:
+        if interval != 0 and i % interval == 0:
             model.savefig(f"{run}/{model.t:04d}.png")
 
 def saveGif():
@@ -52,5 +51,10 @@ def saveGif():
         loop=0        # 0 means loop forever
     )
 
-iterateAndshow(1000, 10)
+iterateAndshow(4000, 100)
 saveGif()
+model.dataToCSV(f"{run}/data.csv")
+
+import graph
+graph.graph(f"{run}/data.csv", f"{run}/data.png")
+

@@ -1,6 +1,14 @@
 import random
 from agent import Agent
 
+TOLERANCE_MAX = 0.95
+TOLERANCE_MIN = 0.05
+TOLERANCE_DELTA = 0.001
+SATISFIED_MOVE_P = 0.01
+
+
+def getNewTolerance():
+    return random.uniform(TOLERANCE_MIN, TOLERANCE_MAX)
 
 class Populator:
     def __init__(self, pop_den, nat_share, E, N, migColor, tmig=1000):
@@ -14,9 +22,12 @@ class Populator:
 
         # First wave of migration
         if E > 0:
-            self.t1 = int(0.05 * tmig)
-            self.tdelta = int(0.9 * tmig / E)
-            self.wave_size = int(self.Nmig / (E + 1))
+            self.t1 = int(0.1 * tmig)
+            self.wave_size = int(self.Nmig / E)
+            if E == 1:
+                self.tdelta = tmig + 1
+            else:
+                self.tdelta = int(0.9 * tmig / E)
         else:
             self.t1 = 1
             self.tdelta = 0
@@ -47,29 +58,32 @@ class Populator:
         return random.choice(focalCandidates)
 
     def bestNeighbour(self, model, node, Pb):
-        """Algorithm 4 Find the neighbouring site with the greatest population density"""
-        vacantNeighbours = [
-            n for n in model.graph[node] if n in model.vacant and not n in Pb
-        ]
 
-        if len(vacantNeighbours) == 0:
-            return self.bestNeighbour(
-                model, random.choice([n for n in model.graph[node]]), Pb
-            )
+        while True:
+            """Algorithm 4 Find the neighbouring site with the greatest population density"""
+            vacantNeighbours = [
+                n for n in model.graph[node] if (n in model.vacant and not n in Pb)
+            ]
 
-        locations = []
-        maxDensity = 0
+            if len(vacantNeighbours) == 0:
+                node = random.choice([n for n in model.graph[node]])
+                # Pb = [*Pb, node]
+                continue
+                # return self.bestNeighbour(model, random.choice([n for n in model.graph[node]]), Pb)
 
-        for p in vacantNeighbours:
-            d = len(model.neighbourAgents(p)) / len(model.graph[p])
+            l = []
+            maxDensity = 0
 
-            if d > maxDensity:
-                maxDensity = d
-                locations = [p]
-            elif d == maxDensity:
-                locations.append(p)
+            for p in vacantNeighbours:
+                d = len(model.neighbourAgents(p)) / len(model.graph[p])
 
-        return random.choice(locations)
+                if d > maxDensity:
+                    maxDensity = d
+                    l = [p]
+                elif d == maxDensity:
+                    l.append(p)
+
+            return random.choice(l)
 
     def migrantLocations(self, focal, model):
         locations = [focal]
@@ -86,7 +100,7 @@ class Populator:
 
         if model.t == 1:
             for n in self.nativeLocations(model):
-                model.placeAgent(n, Agent(1, 0.95))
+                model.placeAgent(n, Agent(1, getNewTolerance()))
 
         # Stop doing migrations after tmig ticks
         if model.t > self.tmig:
@@ -97,9 +111,10 @@ class Populator:
             and self.tdelta > 0
             and (model.t - self.t1) % self.tdelta == 0
         ):
+            focal = self.focalPoint(model)
             print("Migration at t=", model.t)
-            for n in self.migrantLocations(self.focalPoint(model), model):
-                model.placeAgent(n, Agent(self.color, 0.95))
-            self.color += 1
+            print(f"Focal Point: i={focal % 50} j={focal // 50}")
+            for n in self.migrantLocations(focal, model):
+                model.placeAgent(n, Agent(self.color, getNewTolerance()))
             return True
         return False
