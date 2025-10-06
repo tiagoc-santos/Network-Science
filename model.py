@@ -1,20 +1,20 @@
 from agent import NoneAgent
 import random
 
-TOLERANCE_MAX = 0.95
+TOLERANCE_MAX = 0.93
 TOLERANCE_MIN = 0.05
-TOLERANCE_DELTA = 0.001
 SATISFIED_MOVE_P = 0.01
 
 
 class SchellingModel:
-    def __init__(self, network, z):
+    def __init__(self, network, z, toleranceDelta):
         self.network = network
         self.graph = network.graph
         self.vacant = list(self.graph.nodes)
         self.occupied = []
         self.agents = [NoneAgent for i in self.graph.nodes]
         self.z = z
+        self.toleranceDelta = toleranceDelta
         self.t = 0
         self.pastData = {
             "tolerance": [],
@@ -77,11 +77,11 @@ class SchellingModel:
             if satisfied:
                 # Increase tolerance if agent is happy
                 # print("Agent is satisfied")
-                agent.tolerance = max(agent.tolerance - TOLERANCE_DELTA, TOLERANCE_MIN)
+                agent.tolerance = max(agent.tolerance - self.toleranceDelta, TOLERANCE_MIN)
         else:
             # Tolerance decreases if neighbourhood is same color as agent
             # print("Agent is in segregated neighbourhood")
-            agent.tolerance = min(agent.tolerance + TOLERANCE_DELTA, TOLERANCE_MAX)
+            agent.tolerance = min(agent.tolerance + self.toleranceDelta, TOLERANCE_MAX)
 
         # Why is this different than the pseudocode? The only pratical differences
         # is that agents with no other-color neighbours will still randomly move,
@@ -107,20 +107,23 @@ class SchellingModel:
         # We are copying instead of iterating because
         # this list will be modified during execution
         nodes = list(self.occupied)
+        # And we then shuffle as in the paper
+        random.shuffle(nodes)
         for node in nodes:
             self.agentDecision(node)
 
-        # Calculate mean tolerance for each color
-        tolerances = {
-            1: [],
-            2: []
-        }
-    
-        for node in self.occupied:
-            agent = self.agents[node]
-            tolerances.setdefault(agent.color, []).append(agent.tolerance)
+        if (self.t - 1) % 10 == 0:
+            # Calculate mean tolerance for each color
+            tolerances = {
+                1: [],
+                2: []
+            }
+        
+            for node in self.occupied:
+                agent = self.agents[node]
+                tolerances.setdefault(agent.color, []).append(agent.tolerance)
 
-        self.pastData["tolerance"].append(tolerances)
+            self.pastData["tolerance"].append(tolerances)
 
         return migration
 

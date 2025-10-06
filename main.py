@@ -3,13 +3,26 @@ from network.lattice import OriginalLattice
 from model import *
 from populator import *
 
-Z = 25
+# Number of tiles considered when moving
+Z = 50
+# Size of Lattice
 N = 50
 M = 50
+# Final density after migrations
+PopDen = 0.88
+# Final percentage of natives after migrations
+NatShare = 0.80
+# Number of migrant waves
+E = 4
+# Delta Tolerance
+toleranceDelta = 0.01
 
-model = SchellingModel(OriginalLattice(N, M), Z)
+tmig = 1000
+tmax = 4000
 
-populator = Populator(0.90, 0.25, 4, N * M, 2)
+model = SchellingModel(OriginalLattice(N, M), Z, toleranceDelta)
+
+populator = Populator(PopDen, NatShare, E, N * M, 2, tmig=tmig)
 
 import os
 
@@ -23,6 +36,15 @@ while os.path.exists(f"runs/run{run:03d}"):
 run = f"runs/run{run:03d}"
 
 os.makedirs(run)
+
+with open(f"{run}/config.txt", 'w') as file:
+    file.write(
+        f"Z={Z}\n"
+        f"PopDen={PopDen}\n"
+        f"NatShare={NatShare}\n"
+        f"E={E}\n"
+        f"toleranceDelta={toleranceDelta}\n"
+    )
 
 def iterateAndshow(n, interval=0):
     for i in range(n):
@@ -51,7 +73,8 @@ def saveGif():
         loop=0        # 0 means loop forever
     )
 
-iterateAndshow(4000, 100)
+iterateAndshow(tmax, 100)
+
 saveGif()
 model.dataToCSV(f"{run}/data.csv")
 

@@ -3,8 +3,6 @@ from agent import Agent
 
 TOLERANCE_MAX = 0.95
 TOLERANCE_MIN = 0.05
-TOLERANCE_DELTA = 0.001
-SATISFIED_MOVE_P = 0.01
 
 
 def getNewTolerance():
@@ -24,10 +22,7 @@ class Populator:
         if E > 0:
             self.t1 = int(0.1 * tmig)
             self.wave_size = int(self.Nmig / E)
-            if E == 1:
-                self.tdelta = tmig + 1
-            else:
-                self.tdelta = int(0.9 * tmig / E)
+            self.tdelta = int(0.9 * tmig / E)
         else:
             self.t1 = 1
             self.tdelta = 0
@@ -67,7 +62,6 @@ class Populator:
 
             if len(vacantNeighbours) == 0:
                 node = random.choice([n for n in model.graph[node]])
-                # Pb = [*Pb, node]
                 continue
                 # return self.bestNeighbour(model, random.choice([n for n in model.graph[node]]), Pb)
 
@@ -91,20 +85,25 @@ class Populator:
             locations.append(self.bestNeighbour(model, focal, locations))
         return locations
 
-    def nativeLocations(self, model):
-        return random.sample(model.vacant, self.Nnat)
-
     def iterate(self, model):
         if model.t > self.tmig:
             return False
 
         if model.t == 1:
-            for n in self.nativeLocations(model):
+            for n in model.chooseVacantSites(self.Nnat):
                 model.placeAgent(n, Agent(1, getNewTolerance()))
+            
+            # If E = 0 place migrants randomly like natives
+            if self.t1 == 1:
+                for n in model.chooseVacantSites(self.Nmig):
+                    model.placeAgent(n, Agent(self.color, getNewTolerance()))
+                return True
 
         # Stop doing migrations after tmig ticks
-        if model.t > self.tmig:
+        if model.t >= self.tmig:
             return False
+
+            
 
         if (model.t == self.t1) or (
             model.t > self.t1

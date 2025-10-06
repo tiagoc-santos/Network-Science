@@ -14,7 +14,7 @@ def graph(csv_file, output):
         floats = {}
         for i, s in enumerate(tup):
             if s != '':
-                floats[i+1] = list(map(float, s.split(':')))
+                floats[i+1] = list(map(lambda x: float(x), s.split(':')))
         all_floats.append(floats)
 
     means = [{key: np.mean(floats) for key, floats in i.items()} for i in all_floats]
@@ -27,7 +27,7 @@ def graph(csv_file, output):
     # For each key, extract the values (use None if key is missing)
     for key in keys:
         y_values = [d.get(key, None) for d in means]
-        x_values = range(len(y_values))
+        x_values = [i * 10 for i in range(len(y_values))]
         plt.plot(x_values, y_values, label=key, marker='o')
 
     # Add labels and legend
@@ -36,6 +36,7 @@ def graph(csv_file, output):
     plt.title('Plot of Series')
     plt.legend()
     plt.grid(True)
+    plt.ylim(0.0, 1.0)
 
     # Show the plot
     plt.savefig(output)
