@@ -1,7 +1,7 @@
 from agent import NoneAgent
 import random
 
-TOLERANCE_MAX = 0.93
+TOLERANCE_MAX = 0.95
 TOLERANCE_MIN = 0.05
 SATISFIED_MOVE_P = 0.01
 

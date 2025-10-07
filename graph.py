@@ -31,8 +31,8 @@ def graph(csv_file, output):
         plt.plot(x_values, y_values, label=key, marker='o')
 
     # Add labels and legend
-    plt.xlabel('Index')
-    plt.ylabel('Value')
+    plt.xlabel('Time')
+    plt.ylabel('Threshold')
     plt.title('Plot of Series')
     plt.legend()
     plt.grid(True)

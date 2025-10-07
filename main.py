@@ -4,18 +4,18 @@ from model import *
 from populator import *
 
 # Number of tiles considered when moving
-Z = 50
+Z = 125
 # Size of Lattice
 N = 50
 M = 50
 # Final density after migrations
 PopDen = 0.88
 # Final percentage of natives after migrations
-NatShare = 0.80
+NatShare = 0.75
 # Number of migrant waves
-E = 4
+E = 1
 # Delta Tolerance
-toleranceDelta = 0.01
+toleranceDelta = 0.6 / 100.0
 
 tmig = 1000
 tmax = 4000

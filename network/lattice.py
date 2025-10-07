@@ -12,28 +12,46 @@ def neighbours(i_, j_, n, m):
             yield (i - 1, j)
             if j < m - 1:
                 yield (i - 1, j + 1)
+            else:
+                yield (i - 1, 0)
+
             if j > 0:
                 yield (i - 1, j - 1)
+            else:
+                yield (i - 1, m - 1)
         else:
             yield (n - 1, j)
             if j < m - 1:
                 yield (n - 1, j + 1)
+            else:
+                yield (n - 1, 0)
+
             if j > 0:
                 yield (n - 1, j - 1)
-
+            else:
+                yield (n - 1, m - 1)
+            
 
         if i < n - 1:
             yield (i + 1, j)
             if j < m - 1:
                 yield (i + 1, j + 1)
+            else:
+                yield (i + 1, 0)
             if j > 0:
                 yield (i + 1, j - 1)
+            else:
+                yield (i + 1, m - 1)
         else:
             yield (0, j)
             if j < m - 1:
                 yield (0, j + 1)
+            else:
+                yield (0, 0)
             if j > 0:
                 yield (0, j - 1)
+            else:
+                yield (0, m - 1)
     
         if j > 0:
             yield (i, j - 1)
