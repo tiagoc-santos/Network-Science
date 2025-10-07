@@ -1,7 +1,19 @@
 import csv
 import matplotlib.pyplot as plt
 import numpy as np
+import sys
 
+allMeans = []
+
+names = {
+    1: 'native',
+    2: 'migrant'
+}
+
+color = {
+    'native': 'green',
+    'migrant': 'blue'
+}
 
 def graph(csv_file, output):
     with open(csv_file, "r") as file:
@@ -26,22 +38,26 @@ def graph(csv_file, output):
 
     # === TOLERANCE ===
     means = extract(tol_cols)
+    allMeans.append(means)
+
     keys = sorted({k for d in means for k in d.keys()})
     plt.figure()
     for key in keys:
         y_values = [d.get(key, None) for d in means]
         x_values = [i * 10 for i in range(len(y_values))]
-        plt.plot(x_values, y_values, label=header[key], marker='o')
+        plt.plot(x_values, y_values, label=header[key], marker='o', color=color[key])
+
+    # Add labels and legend
     plt.xlabel('Time')
     plt.ylabel('Threshold')
     plt.title('Plot of Series')
     plt.legend()
     plt.grid(True)
     plt.ylim(0.0, 1.0)
-    plt.savefig(f"{output}_tolerance.png")
+
+    plt.savefig(f"tolerance_{output}")
     plt.close()
 
-    # === MORAN ===
     mor_means = extract(seg_cols)
     mor_keys = sorted({k for d in mor_means for k in d.keys()})
     plt.figure()
@@ -53,5 +69,42 @@ def graph(csv_file, output):
     plt.title('Segregation')
     plt.grid(True)
     plt.ylim(0, 1.0)
-    plt.savefig(f"{output}_moran.png")
+
+    plt.savefig(f"moran_{output}")
     plt.close()
+
+def meanGraph(output):
+
+    ## Extract all unique keys
+    keys = set()
+    for d in allMeans[0]:
+        keys.update(d.keys())
+
+    # For each key, extract the values (use None if key is missing)
+    for key in keys:
+        y_values = [np.mean([d.get(key, None) for d in i if d.get(key, None) is not None]) for i in zip(*allMeans)]
+
+        x_values = [i * 10 for i in range(len(y_values))]
+        plt.plot(x_values, y_values, label=key, marker='o', color=color[key])
+    
+
+    # Add labels and legend
+    plt.xlabel('Time')
+    plt.ylabel('Mean Threshold')
+    plt.title('Plot of Series')
+    plt.legend()
+    plt.grid(True)
+    plt.ylim(0.0, 1.0)
+
+    # Show the plot
+    plt.savefig(output)
+    plt.close()
+
+
+if __name__ == '__main__':
+    for file in sys.argv[1:]:
+        output = file.split('.')
+        output[-1] = "png"
+        output = '.'.join(output)
+        graph(file, output)
+    meanGraph("output.png")
