@@ -1,6 +1,7 @@
 import networkx as nx
 from agent import NoneAgent
 import matplotlib.pyplot as plt
+import matplotlib.colors as mcolors
 
 def neighbours(i_, j_, n, m):
     ij_ = j_ * n + i_
@@ -94,21 +95,26 @@ class OriginalLattice:
     def plot(self, agents):
         fig, axes = plt.subplots(1, 2, figsize=(12, 5))  # 1 row, 2 columns
 
-        im1= axes[0].imshow(
-            [
+        cmap = mcolors.ListedColormap(["black", "lime", "darkblue"])
+        bounds = [0, 1, 2, 3]
+        norm = mcolors.BoundaryNorm(bounds, cmap.N)
+
+        grid_colors = [
                 [agents[j * self.n + i].color for j in range(self.m)]
                 for i in range(self.n)
-            ]
-        )
-        fig.colorbar(im1, ax=axes[0])
+        ]
+        im1 = axes[0].imshow(grid_colors, cmap=cmap, norm=norm)
+        cbar1 = fig.colorbar(im1, ax=axes[0], ticks=[0.5, 1.5, 2.5])
+        cbar1.ax.set_yticklabels(["Empty", "Native", "Migrant"])
+        axes[0].set_title("Agent Type")
 
-        im2= axes[1].imshow(
-            [
+        grid_tolerance = [
                 [agents[j * self.n + i].tolerance for j in range(self.m)]
                 for i in range(self.n)
-            ], vmin=0.0, vmax=1.0
-        )
+        ]
+        im2 = axes[1].imshow(grid_tolerance, vmin=0.0, vmax=1.0, cmap="viridis")
         fig.colorbar(im2, ax=axes[1])
+        axes[1].set_title("Tolerance")
 
     def show(self, agents):
         self.plot(agents)

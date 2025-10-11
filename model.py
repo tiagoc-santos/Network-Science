@@ -1,5 +1,6 @@
 from agent import NoneAgent
 import random
+import numpy as np
 
 TOLERANCE_MAX = 0.95
 TOLERANCE_MIN = 0.05
@@ -113,19 +114,52 @@ class SchellingModel:
             self.agentDecision(node)
 
         if (self.t - 1) % 10 == 0:
-            # Calculate mean tolerance for each color
-            tolerances = {
-                1: [],
-                2: []
-            }
-        
+            # mean tolerance
+            tolerances = {1: [], 2: []}
             for node in self.occupied:
                 agent = self.agents[node]
                 tolerances.setdefault(agent.color, []).append(agent.tolerance)
-
             self.pastData["tolerance"].append(tolerances)
 
+            # segregation index for each colour
+            segregation = {}
+            for color in [1, 2]:
+                segregation[color] = self.segregation_index(color)
+            self.pastData.setdefault("segregation", []).append(segregation)
+
         return migration
+    
+    def segregation_index(self, color):
+        agents = self.agents
+        nodes = self.occupied # non empty nodes
+
+        if len(nodes) <= 1:
+            return 0.0
+
+        # --- 1. Color values for all agents (0 = blue, 1 = green)
+        c = np.array([agents[i].color for i in nodes])
+        c_bar = np.mean(c)  # mean color value (fraction of green agents)
+
+        # --- 2. Compute spatial weight matrix and numerator
+        num = 0.0
+        W = 0.0  # total weight (sum of w_ij)
+        for i in nodes:
+            for j in self.graph[i]:
+                if j in nodes and i != j:
+                    num += (agents[i].color - c_bar) * (agents[j].color - c_bar)
+                    W += 1.0
+
+        if W == 0:
+            return 0.0
+
+        denom = np.sum((c - c_bar) ** 2)
+        if denom == 0:
+            return 0.0
+
+        # --- 4. Moran’s I formula
+        N = len(nodes)
+        M_t = (N / W) * (num / denom)
+        return M_t 
 
     def print(self):
         self.network.print(self.agents)
@@ -138,15 +172,22 @@ class SchellingModel:
 
     def dataToCSV(self, path):
         with open(path, "w") as file:
-            colors = self.pastData["tolerance"][-1].keys()
+            colors = sorted(self.pastData["tolerance"][-1].keys())
             for c in colors:
                 file.write(f"Tolerance for color {c},")
+            for c in colors:
+                file.write(f"Segregation for color {c},")
             file.write("\n")
 
-            for line in self.pastData["tolerance"]:
+            for i in range(len(self.pastData["tolerance"])):
+                tol_line = self.pastData["tolerance"][i]
+                mor_line = self.pastData["segregation"][i]
+
                 for c in colors:
-                    if c in line:
-                        file.write(":".join([f"{t:.3f}" for t in line[c]]))
+                    vals = tol_line.get(c, [])
+                    file.write(":".join(f"{v:.3f}" for v in vals))
                     file.write(",")
+                for c in colors:
+                    file.write(f"{mor_line.get(c,0.0):.4f},")
                 file.write("\n")
 

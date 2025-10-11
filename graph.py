@@ -6,37 +6,52 @@ import numpy as np
 def graph(csv_file, output):
     with open(csv_file, "r") as file:
         reader = csv.reader(file)
-        data = list(map(tuple, reader))[1:]
+        header = next(reader)
+        data = list(map(tuple, reader))
 
-    # Extract all floats from all strings in all tuples
-    all_floats = []
-    for tup in data:
-        floats = {}
-        for i, s in enumerate(tup):
-            if s != '':
-                floats[i+1] = list(map(lambda x: float(x), s.split(':')))
-        all_floats.append(floats)
+    tol_cols = [i for i, h in enumerate(header) if "Tolerance" in h]
+    seg_cols = [i for i, h in enumerate(header) if "Segregation" in h]
 
-    means = [{key: np.mean(floats) for key, floats in i.items()} for i in all_floats]
+    def extract(columns):
+        all_floats = []
+        for tup in data:
+            floats = {}
+            for col in columns:
+                s = tup[col].strip()
+                if s != "":
+                    floats[col] = list(map(float, s.split(":")))
+            all_floats.append(floats)
+        means = [{key: np.mean(v) for key, v in f.items()} for f in all_floats]
+        return means
 
-    ## Extract all unique keys
-    keys = set()
-    for d in means:
-        keys.update(d.keys())
-
-    # For each key, extract the values (use None if key is missing)
+    # === TOLERANCE ===
+    means = extract(tol_cols)
+    keys = sorted({k for d in means for k in d.keys()})
+    plt.figure()
     for key in keys:
         y_values = [d.get(key, None) for d in means]
         x_values = [i * 10 for i in range(len(y_values))]
-        plt.plot(x_values, y_values, label=key, marker='o')
-
-    # Add labels and legend
+        plt.plot(x_values, y_values, label=header[key], marker='o')
     plt.xlabel('Time')
     plt.ylabel('Threshold')
     plt.title('Plot of Series')
     plt.legend()
     plt.grid(True)
     plt.ylim(0.0, 1.0)
+    plt.savefig(f"{output}_tolerance.png")
+    plt.close()
 
-    # Show the plot
-    plt.savefig(output)
+    # === MORAN ===
+    mor_means = extract(seg_cols)
+    mor_keys = sorted({k for d in mor_means for k in d.keys()})
+    plt.figure()
+    for key in mor_keys:
+        y_values = [d.get(key, None) for d in mor_means]
+        x_values = [i * 10 for i in range(len(y_values))]
+        plt.plot(x_values, y_values, label=header[key], marker='o')
+    plt.xlabel('Time')
+    plt.title('Segregation')
+    plt.grid(True)
+    plt.ylim(0, 1.0)
+    plt.savefig(f"{output}_moran.png")
+    plt.close()
