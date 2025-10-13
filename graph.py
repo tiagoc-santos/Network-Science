@@ -3,16 +3,16 @@ import matplotlib.pyplot as plt
 import numpy as np
 import sys
 
-allMeans = []
-
-names = {
-    1: 'native',
-    2: 'migrant'
-}
+allTolMeans = []
 
 color = {
-    'native': 'green',
-    'migrant': 'blue'
+    'Tolerance for color 1': 'green',
+    'Tolerance for color 2': 'blue'
+}
+
+names = {
+    'Tolerance for color 1': 'native',
+    'Tolerance for color 2': 'migrant'
 }
 
 def graph(csv_file, output=None, title=''):
@@ -31,21 +31,21 @@ def graph(csv_file, output=None, title=''):
             for col in columns:
                 s = tup[col].strip()
                 if s != "":
-                    floats[col] = list(map(float, s.split(":")))
+                    floats[header[col]] = list(map(lambda s: 1 - float(s), s.split(":")))
             all_floats.append(floats)
         means = [{key: np.mean(v) for key, v in f.items()} for f in all_floats]
         return means
 
     # === TOLERANCE ===
     means = extract(tol_cols)
-    allMeans.append(means)
+    allTolMeans.append(means)
 
     keys = sorted({k for d in means for k in d.keys()})
     plt.figure()
     for key in keys:
         y_values = [d.get(key, None) for d in means]
         x_values = [i * 10 for i in range(len(y_values))]
-        plt.plot(x_values, y_values, label=header[key], marker='o', color=color[key])
+        plt.plot(x_values, y_values, label=names[key], marker='o', color=color[key])
 
     # Add labels and legend
     plt.xlabel('Time')
@@ -60,33 +60,33 @@ def graph(csv_file, output=None, title=''):
         plt.savefig(f"tolerance_{output}")
         plt.close()
 
-    mor_means = extract(seg_cols)
-    mor_keys = sorted({k for d in mor_means for k in d.keys()})
-    plt.figure()
-    for key in mor_keys:
-        y_values = [d.get(key, None) for d in mor_means]
-        x_values = [i * 10 for i in range(len(y_values))]
-        plt.plot(x_values, y_values, label=header[key], marker='o')
-    plt.xlabel('Time')
-    plt.title('Segregation')
-    plt.grid(True)
-    plt.ylim(0, 1.0)
+    # mor_means = extract(seg_cols)
+    # mor_keys = sorted({k for d in mor_means for k in d.keys()})
+    # plt.figure()
+    # for key in mor_keys:
+    #     y_values = [d.get(key, None) for d in mor_means]
+    #     x_values = [i * 10 for i in range(len(y_values))]
+    #     plt.plot(x_values, y_values, label=header[key], marker='o')
+    # plt.xlabel('Time')
+    # plt.title('Segregation')
+    # plt.grid(True)
+    # plt.ylim(0, 1.0)
 
-    if output is not None:
-        # Show the plot
-        plt.savefig(f"moran_{output}")
-        plt.close()
+    # if output is not None:
+    #     # Show the plot
+    #     plt.savefig(f"moran_{output}")
+    #     plt.close()
 
 def meanGraph(output, title=''):
 
     ## Extract all unique keys
     keys = set()
-    for d in allMeans[0]:
+    for d in allTolMeans[0]:
         keys.update(d.keys())
 
     # For each key, extract the values (use None if key is missing)
     for key in keys:
-        means = ([d.get(key, None) for d in i if d.get(key, None) is not None] for i in zip(*allMeans))
+        means = ([d.get(key, None) for d in i if d.get(key, None) is not None] for i in zip(*allTolMeans))
         y_values = [np.median(i) if len(i) != 0 else None for i in means]
 
         x_values = [i * 10 for i in range(len(y_values))]
