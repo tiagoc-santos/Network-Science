@@ -1,22 +1,29 @@
 import os
 from multiprocessing import Pool
+import random
+from main import Simulation
+import sys
+
 def run(simId):
-    import main
 
-    main.randomize()
+    sim = Simulation()
 
-    main.NatShare = 0.25
+    sim.images = False
 
-    main.runSim(simId)
+    sim.NatShare = random.choice([random.randint(70, 80)]) / 100.0
+
+    sim.E = random.choice([100])
+
+    sim.run(simId)
 
 if __name__ == '__main__':
 
     # Number of runs
-    number = 10
+    number = 5
 
-    simId = 1 # Number of the first run
+    simId = int(sys.argv[1]) if len(sys.argv) > 1 else 1 # Number of the first run
     while os.path.exists(f"runs/run{simId:03d}"):
         simId += 1
 
-    with Pool(processes=4) as pool:
+    with Pool(processes=5) as pool:
         pool.map(run, range(simId, simId+number))

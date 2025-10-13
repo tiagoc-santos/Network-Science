@@ -15,7 +15,7 @@ color = {
     'migrant': 'blue'
 }
 
-def graph(csv_file, output):
+def graph(csv_file, output=None, title=''):
     with open(csv_file, "r") as file:
         reader = csv.reader(file)
         header = next(reader)
@@ -49,14 +49,16 @@ def graph(csv_file, output):
 
     # Add labels and legend
     plt.xlabel('Time')
-    plt.ylabel('Threshold')
+    plt.ylabel('1 - Threshold')
     plt.title('Plot of Series')
     plt.legend()
     plt.grid(True)
     plt.ylim(0.0, 1.0)
 
-    plt.savefig(f"tolerance_{output}")
-    plt.close()
+    if output is not None:
+        # Show the plot
+        plt.savefig(f"tolerance_{output}")
+        plt.close()
 
     mor_means = extract(seg_cols)
     mor_keys = sorted({k for d in mor_means for k in d.keys()})
@@ -70,10 +72,12 @@ def graph(csv_file, output):
     plt.grid(True)
     plt.ylim(0, 1.0)
 
-    plt.savefig(f"moran_{output}")
-    plt.close()
+    if output is not None:
+        # Show the plot
+        plt.savefig(f"moran_{output}")
+        plt.close()
 
-def meanGraph(output):
+def meanGraph(output, title=''):
 
     ## Extract all unique keys
     keys = set()
@@ -82,7 +86,8 @@ def meanGraph(output):
 
     # For each key, extract the values (use None if key is missing)
     for key in keys:
-        y_values = [np.mean([d.get(key, None) for d in i if d.get(key, None) is not None]) for i in zip(*allMeans)]
+        means = ([d.get(key, None) for d in i if d.get(key, None) is not None] for i in zip(*allMeans))
+        y_values = [np.median(i) if len(i) != 0 else None for i in means]
 
         x_values = [i * 10 for i in range(len(y_values))]
         plt.plot(x_values, y_values, label=key, marker='o', color=color[key])
@@ -90,8 +95,8 @@ def meanGraph(output):
 
     # Add labels and legend
     plt.xlabel('Time')
-    plt.ylabel('Mean Threshold')
-    plt.title('Plot of Series')
+    plt.ylabel('Mean 1 - Threshold')
+    plt.title(title)
     plt.legend()
     plt.grid(True)
     plt.ylim(0.0, 1.0)
@@ -102,9 +107,42 @@ def meanGraph(output):
 
 
 if __name__ == '__main__':
-    for file in sys.argv[1:]:
-        output = file.split('.')
-        output[-1] = "png"
-        output = '.'.join(output)
-        graph(file, output)
-    meanGraph("output.png")
+
+    files = sys.argv[1:]
+    final_output = "output"
+    ext = "png"
+
+    if files[0].split('.')[-1] in ["png", "pdf"]:
+        final_output = '.'.join(files[0].split('.')[:-1])
+        files = files[1:]
+
+    files = []
+
+    title = "Mean tolerance level through time"
+
+    for arg in sys.argv[1:]:
+        s = arg.split('.')
+        if s[-1] in ["png", "pdf"]:
+            final_output = '.'.join(arg.split('.')[:-1])
+            ext = s[-1]
+        elif s[-1] in ["csv"]:
+            files.append(arg)
+        else:
+            title = arg
+
+    # for file in files:
+    #     output = file.split('.')
+    #     output[-1] = "png"
+    #     output = '.'.join(output)
+    #     graph(file, output)
+
+
+    for file in files:
+        graph(file)
+    # Show the plot
+    plt.title(title)
+    plt.savefig(f"{final_output}_all.{ext}")
+    plt.close()
+
+    meanGraph(f"{final_output}.{ext}", title)
+

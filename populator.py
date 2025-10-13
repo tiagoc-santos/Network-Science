@@ -111,8 +111,8 @@ class Populator:
             and (model.t - self.t1) % self.tdelta == 0
         ):
             focal = self.focalPoint(model)
-            print("Migration at t=", model.t)
-            print(f"Focal Point: i={focal % 50} j={focal // 50}")
+            # print("Migration at t=", model.t)
+            # print(f"Focal Point: i={focal % 50} j={focal // 50}")
             for n in self.migrantLocations(focal, model):
                 model.placeAgent(n, Agent(self.color, getNewTolerance()))
             return True

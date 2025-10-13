@@ -13,7 +13,6 @@ pkgs.mkShell {
       networkx
       matplotlib
       scipy
-      pillow
     ]))
 
     # VSCode

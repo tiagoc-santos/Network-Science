@@ -4,104 +4,100 @@ from model import *
 from populator import *
 import random
 
-# Number of tiles considered when moving
-Z = random.randint(25, 125)
-# Size of Lattice
-N = 50
-M = 50
-# Final density after migrations
-PopDen = random.randint(75, 98) / 100.0
-# Final percentage of natives after migrations
-NatShare = random.randint(2, 98) / 100.0
-# Number of migrant waves
-E = random.choice([0, 1, 4, 15, 100])
 
-# Delta Tolerance
-toleranceDelta = random.randint(1, 100) * 1e-5
+class Simulation:
+    def __init__(self):
+        # Number of tiles considered when moving
+        self.Z = random.randint(25, 125)
+        # Size of Lattice
+        self.N = 50
+        self.M = 50
+        # Final density after migrations
+        self.PopDen = random.randint(75, 98) / 100.0
+        # Final percentage of natives after migrations
+        self.NatShare = random.randint(2, 98) / 100.0
+        # Number of migrant waves
+        self.E = random.choice([0, 1, 4, 15, 100])
 
-tmig = 1000
-tmax = 4000
+        # Delta Tolerance
+        self.toleranceDelta = random.uniform(1e-3, 1e-2)
 
-images = True
+        self.tmig = 1000
+        self.tmax = 5000
 
-def randomize():
-    # Number of tiles considered when moving
-    Z = random.randint(25, 125)
-    # Final density after migrations
-    PopDen = random.randint(75, 98) / 100.0
-    # Final percentage of natives after migrations
-    NatShare = random.randint(2, 98) / 100.0
-    # Number of migrant waves
-    E = random.choice([0, 1, 4, 15, 100])
+        self.images = True
 
-    # Delta Tolerance
-    toleranceDelta = random.randint(1, 100) * 1e-5
+    def run(self, number=1):
+        model = SchellingModel(OriginalLattice(self.N, self.M), self.Z, self.toleranceDelta)
+        populator = Populator(self.PopDen, self.NatShare, self.E, self.N * self.M, 2, tmig=self.tmig)
 
-def runSim(number=1):
-    model = SchellingModel(OriginalLattice(N, M), Z, toleranceDelta)
-    populator = Populator(PopDen, NatShare, E, N * M, 2, tmig=tmig)
+        import os
 
-    import os
+        if not os.path.exists("runs"):
+            os.makedirs("runs")
 
-    if not os.path.exists("runs"):
-        os.makedirs("runs")
+        self.runN = number
+        while os.path.exists(f"runs/run{self.runN:03d}"):
+            self.runN += 1
 
-    run = number
-    while os.path.exists(f"runs/run{run:03d}"):
-        run += 1
+        print(f"Starting run {self.runN}.")
 
-    run = f"runs/run{run:03d}"
+        runFolder = f"runs/run{self.runN:03d}"
 
-    os.makedirs(run)
+        os.makedirs(runFolder)
 
-    with open(f"{run}/config.txt", 'w') as file:
-        file.write(
-            f"Z={Z}\n"
-            f"PopDen={PopDen}\n"
-            f"NatShare={NatShare}\n"
-            f"E={E}\n"
-            f"toleranceDelta={toleranceDelta}\n"
-        )
+        with open(f"{runFolder}/config.txt", 'w') as file:
+            file.write(
+                f"Z={self.Z}\n"
+                f"PopDen={self.PopDen}\n"
+                f"NatShare={self.NatShare}\n"
+                f"E={self.E}\n"
+                f"toleranceDelta={self.toleranceDelta}\n"
+            )
 
-    def iterateN(n, showInterval=0):
-        for i in range(n):
-            model.iterate(populator)
-            if showInterval != 0 and i % showInterval == 0:
-                model.savefig(f"{run}/{model.t:04d}.png")
+        def iterateN(n, showInterval=0):
+            for i in range(n):
+                model.iterate(populator)
+                if showInterval != 0 and i % showInterval == 0:
+                    model.savefig(f"{runFolder}/{model.t:04d}.png")
 
-    def saveGif():
-        from PIL import Image
-        # List of image filenames (sorted)
-        image_files = sorted([f for f in os.listdir(run) if f.endswith('.png')])
+        def saveGif():
+            from PIL import Image
+            # List of image filenames (sorted)
+            image_files = sorted([f for f in os.listdir(runFolder) if f.endswith('.png')])
 
-        # Open the first image to get dimensions
-        first_image = Image.open(f"{run}/{image_files[0]}")
+            # Open the first image to get dimensions
+            first_image = Image.open(f"{runFolder}/{image_files[0]}")
 
-        # Create a list of image objects
-        images = [Image.open(f"{run}/{f}") for f in image_files]
+            # Create a list of image objects
+            images = [Image.open(f"{runFolder}/{f}") for f in image_files]
 
-        # Save as GIF
-        output_filename = f"{run}/output.gif"
-        images[0].save(
-            output_filename,
-            save_all=True,
-            append_images=images[1:],
-            duration=500,  # Duration between frames in milliseconds
-            loop=0        # 0 means loop forever
-        )
+            # Save as GIF
+            output_filename = f"{runFolder}/output.gif"
+            images[0].save(
+                output_filename,
+                save_all=True,
+                append_images=images[1:],
+                duration=500,  # Duration between frames in milliseconds
+                loop=0        # 0 means loop forever
+            )
 
-    if images:
-        iterateN(tmax, 100)
-        saveGif()
-    else:
-        iterateN(tmax)
+        if self.images:
+            iterateN(self.tmax, 100)
+            saveGif()
+        else:
+            iterateN(self.tmax)
 
 
-    csv_file = f"{run}/Z{Z}PD{PopDen}N{NatShare}E{E}df{toleranceDelta}L2D.csv"
-    model.dataToCSV(csv_file)
+        csv_file = f"{runFolder}/Z{self.Z}PD{int(self.PopDen * 100)}N{int(100*self.NatShare)}E{self.E}df{self.toleranceDelta:.2e}L2D.csv"
+        model.dataToCSV(csv_file)
 
-    import graph
-    graph.graph(csv_file, f"{run}/data.png")
+        import graph
+        graph.graph(csv_file, f"{runFolder}/data.png")
+
+        print(f"Ended run {self.runN}.")
+
 
 if __name__ == '__main__':
-    runSim()
+    sim = Simulation()
+    sim.run()
