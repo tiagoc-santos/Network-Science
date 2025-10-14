@@ -132,6 +132,7 @@ class SchellingModel:
     def segregation_index(self, color):
         agents = self.agents
         nodes = self.occupied # non empty nodes
+        nodeSet = set(self.occupied)
 
         if len(nodes) <= 1:
             return 0.0
@@ -145,7 +146,7 @@ class SchellingModel:
         W = 0.0  # total weight (sum of w_ij)
         for i in nodes:
             for j in self.graph[i]:
-                if j in nodes and i != j:
+                if j in nodeSet and i != j:
                     num += (agents[i].color - c_bar) * (agents[j].color - c_bar)
                     W += 1.0
 
@@ -159,7 +160,7 @@ class SchellingModel:
         # --- 4. Moran’s I formula
         N = len(nodes)
         M_t = (N / W) * (num / denom)
-        return M_t 
+        return M_t
 
     def print(self):
         self.network.print(self.agents)
