@@ -7,7 +7,7 @@ import numpy as np
 import matplotlib.colors as mcolors
 import geopandas
 
-shape_folder = Path("../Lisbon.osm.shp/Lisbon-shp/shape")
+shape_folder = Path("Lisbon.osm.shp/Lisbon-shp/shape")
 points_shp = shape_folder / "places.shp"
 
 if not points_shp.exists():

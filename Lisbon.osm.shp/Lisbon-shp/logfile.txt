@@ -1,0 +1,265 @@
+File:
+  Name: /data/bbbike/projects/bbbike/osm/Lisbon/Lisbon.osm.pbf
+  Format: PBF
+  Compression: none
+  Size: 53074061
+Header:
+  Bounding boxes:
+    (-9.5399999,38.38,-8.6499999,39)
+  With history: no
+  Options:
+    generator=osmium/1.15.0
+    osmosis_replication_timestamp=2025-10-10T23:00:00Z
+    pbf_dense_nodes=true
+    pbf_optional_feature_0=Sort.Type_then_ID
+    sorting=Type_then_ID
+    timestamp=2025-10-10T23:00:00Z
+osmium2shape version osmium2shape-1.0
+Memory used for node coordinates storage (approximate):
+  for positive IDs: 283 MiB
+  for negative IDs: 16462 MiB
+Ignoring illegal geometry for way 11311793.
+error building way geometry for way 29713766: must at least contain two nodes
+Ignoring illegal geometry for way 29713766.
+error building way geometry for way 92348867: must at least contain two nodes
+Ignoring illegal geometry for way 92348867.
+error building way geometry for way 92348873: must at least contain two nodes
+Ignoring illegal geometry for way 92348873.
+error building way geometry for way 92348882: must at least contain two nodes
+Ignoring illegal geometry for way 92348882.
+error building way geometry for way 103448480: must at least contain two nodes
+Ignoring illegal geometry for way 103448480.
+error building way geometry for way 105231068: must at least contain two nodes
+Ignoring illegal geometry for way 105231068.
+error building way geometry for way 118213081: must at least contain two nodes
+Ignoring illegal geometry for way 118213081.
+Ignoring illegal geometry for way 118246466.
+error building way geometry for way 137572703: must at least contain two nodes
+Ignoring illegal geometry for way 137572703.
+Ignoring illegal geometry for way 146511654.
+error building way geometry for way 154255175: must at least contain two nodes
+Ignoring illegal geometry for way 154255175.
+error building way geometry for way 155173403: must at least contain two nodes
+Ignoring illegal geometry for way 155173403.
+error building way geometry for way 155173569: must at least contain two nodes
+Ignoring illegal geometry for way 155173569.
+error building way geometry for way 160149427: must at least contain two nodes
+Ignoring illegal geometry for way 160149427.
+error building way geometry for way 162874339: must at least contain two nodes
+Ignoring illegal geometry for way 162874339.
+error building way geometry for way 162970126: must at least contain two nodes
+Ignoring illegal geometry for way 162970126.
+error building way geometry for way 206409740: must at least contain two nodes
+Ignoring illegal geometry for way 206409740.
+Ignoring illegal geometry for way 224262492.
+error building way geometry for way 237112403: must at least contain two nodes
+Ignoring illegal geometry for way 237112403.
+error building way geometry for way 296439064: must at least contain two nodes
+Ignoring illegal geometry for way 296439064.
+error building way geometry for way 296439066: must at least contain two nodes
+Ignoring illegal geometry for way 296439066.
+error building way geometry for way 296439068: must at least contain two nodes
+Ignoring illegal geometry for way 296439068.
+Ignoring illegal geometry for way 296440090.
+Ignoring illegal geometry for way 297124172.
+Ignoring illegal geometry for way 309115081.
+Ignoring illegal geometry for way 316599693.
+warning building way geometry for way 361083771: contains node -638932388 twice
+error building way geometry for way 361083771: must at least contain two different points
+Ignoring illegal geometry for way 361083771.
+warning building way geometry for way 361258932: contains node -637381820 twice
+error building way geometry for way 361258932: must at least contain two different points
+Ignoring illegal geometry for way 361258932.
+Ignoring illegal geometry for way 361259086.
+Ignoring illegal geometry for way 362370884.
+Ignoring illegal geometry for way 362370886.
+Ignoring illegal geometry for way 362377348.
+Ignoring illegal geometry for way 364682773.
+Ignoring illegal geometry for way 365168141.
+error building way geometry for way 365168142: must at least contain two nodes
+Ignoring illegal geometry for way 365168142.
+Ignoring illegal geometry for way 365168143.
+error building way geometry for way 365498115: must at least contain two nodes
+Ignoring illegal geometry for way 365498115.
+error building way geometry for way 365498117: must at least contain two nodes
+Ignoring illegal geometry for way 365498117.
+error building way geometry for way 365574949: must at least contain two nodes
+Ignoring illegal geometry for way 365574949.
+Ignoring illegal geometry for way 365574951.
+Ignoring illegal geometry for way 365574957.
+Ignoring illegal geometry for way 365585637.
+Ignoring illegal geometry for way 365585638.
+Ignoring illegal geometry for way 366025916.
+error building way geometry for way 366025919: must at least contain two nodes
+Ignoring illegal geometry for way 366025919.
+Ignoring illegal geometry for way 366032363.
+Ignoring illegal geometry for way 366032364.
+Ignoring illegal geometry for way 366032369.
+Ignoring illegal geometry for way 366118472.
+Ignoring illegal geometry for way 366128064.
+error building way geometry for way 378578999: must at least contain two nodes
+Ignoring illegal geometry for way 378578999.
+Ignoring illegal geometry for way 398197751.
+error building way geometry for way 405238966: must at least contain two nodes
+Ignoring illegal geometry for way 405238966.
+error building way geometry for way 405238970: must at least contain two nodes
+Ignoring illegal geometry for way 405238970.
+Ignoring illegal geometry for way 447533409.
+Ignoring illegal geometry for way 448535372.
+error building way geometry for way 448537045: must at least contain two nodes
+Ignoring illegal geometry for way 448537045.
+Ignoring illegal geometry for way 448537048.
+Ignoring illegal geometry for way 448537049.
+Ignoring illegal geometry for way 452714036.
+Ignoring illegal geometry for way 458319846.
+Ignoring illegal geometry for way 504404724.
+Ignoring illegal geometry for way 504537361.
+Ignoring illegal geometry for way 533478460.
+Ignoring illegal geometry for way 533479096.
+Ignoring illegal geometry for way 533479098.
+Ignoring illegal geometry for way 540516950.
+Ignoring illegal geometry for way 577846435.
+Ignoring illegal geometry for way 577846444.
+error building way geometry for way 578075950: must at least contain two nodes
+Ignoring illegal geometry for way 578075950.
+Ignoring illegal geometry for way 584002536.
+error building way geometry for way 586442662: must at least contain two nodes
+Ignoring illegal geometry for way 586442662.
+Ignoring illegal geometry for way 594716815.
+Ignoring illegal geometry for way 622376225.
+Ignoring illegal geometry for way 622376226.
+error building way geometry for way 623197096: must at least contain two nodes
+Ignoring illegal geometry for way 623197096.
+error building way geometry for way 623580167: must at least contain two nodes
+Ignoring illegal geometry for way 623580167.
+error building way geometry for way 623580171: must at least contain two nodes
+Ignoring illegal geometry for way 623580171.
+Ignoring illegal geometry for way 624718393.
+Ignoring illegal geometry for way 624721474.
+Ignoring illegal geometry for way 624721476.
+Ignoring illegal geometry for way 640270088.
+error building way geometry for way 640332784: must at least contain two nodes
+Ignoring illegal geometry for way 640332784.
+Ignoring illegal geometry for way 640332789.
+Ignoring illegal geometry for way 640332793.
+Ignoring illegal geometry for way 668844431.
+Ignoring illegal geometry for way 669117936.
+Ignoring illegal geometry for way 669117941.
+Ignoring illegal geometry for way 669117955.
+Ignoring illegal geometry for way 688046234.
+Ignoring illegal geometry for way 755890809.
+Ignoring illegal geometry for way 755967133.
+Ignoring illegal geometry for way 756020919.
+error building way geometry for way 770727174: must at least contain two nodes
+Ignoring illegal geometry for way 770727174.
+error building way geometry for way 770727182: must at least contain two nodes
+Ignoring illegal geometry for way 770727182.
+Ignoring illegal geometry for way 770727193.
+Ignoring illegal geometry for way 786478542.
+Ignoring illegal geometry for way 805333365.
+error building way geometry for way 808047129: must at least contain two nodes
+Ignoring illegal geometry for way 808047129.
+error building way geometry for way 808052201: must at least contain two nodes
+Ignoring illegal geometry for way 808052201.
+Ignoring illegal geometry for way 829791146.
+error building way geometry for way 832036078: must at least contain two nodes
+Ignoring illegal geometry for way 832036078.
+Ignoring illegal geometry for way 840538471.
+Ignoring illegal geometry for way 840538472.
+Ignoring illegal geometry for way 840540767.
+Ignoring illegal geometry for way 840540768.
+Ignoring illegal geometry for way 840545235.
+Ignoring illegal geometry for way 840545237.
+Ignoring illegal geometry for way 840875466.
+Ignoring illegal geometry for way 851442535.
+error building way geometry for way 855876331: must at least contain two nodes
+Ignoring illegal geometry for way 855876331.
+Ignoring illegal geometry for way 855876333.
+Ignoring illegal geometry for way 855876334.
+Ignoring illegal geometry for way 855876336.
+error building way geometry for way 866468762: must at least contain two nodes
+Ignoring illegal geometry for way 866468762.
+Ignoring illegal geometry for way 896763303.
+Ignoring illegal geometry for way 906251465.
+Ignoring illegal geometry for way 906251468.
+Ignoring illegal geometry for way 942250340.
+Ignoring illegal geometry for way 942269450.
+Ignoring illegal geometry for way 942269461.
+Ignoring illegal geometry for way 942269463.
+error building way geometry for way 1041278640: must at least contain two nodes
+Ignoring illegal geometry for way 1041278640.
+error building way geometry for way 1041292922: must at least contain two nodes
+Ignoring illegal geometry for way 1041292922.
+Ignoring illegal geometry for way 1049586674.
+Ignoring illegal geometry for way 1049586681.
+Ignoring illegal geometry for way 1049588861.
+Ignoring illegal geometry for way 1049594844.
+Ignoring illegal geometry for way 1049741813.
+Ignoring illegal geometry for way 1054418652.
+Ignoring illegal geometry for way 1054418665.
+Ignoring illegal geometry for way 1054418666.
+error building way geometry for way 1056539894: must at least contain two nodes
+Ignoring illegal geometry for way 1056539894.
+Ignoring illegal geometry for way 1066887381.
+Ignoring illegal geometry for way 1112549370.
+Ignoring illegal geometry for way 1160180130.
+error building way geometry for way 1160180138: must at least contain two nodes
+Ignoring illegal geometry for way 1160180138.
+Ignoring illegal geometry for way 1160180177.
+error building way geometry for way 1160180180: must at least contain two nodes
+Ignoring illegal geometry for way 1160180180.
+Ignoring illegal geometry for way 1160180226.
+Ignoring illegal geometry for way 1160180229.
+Ignoring illegal geometry for way 1160180230.
+Ignoring illegal geometry for way 1160180250.
+error building way geometry for way 1160256117: must at least contain two nodes
+Ignoring illegal geometry for way 1160256117.
+error building way geometry for way 1174281880: must at least contain two nodes
+Ignoring illegal geometry for way 1174281880.
+error building way geometry for way 1194603596: must at least contain two nodes
+Ignoring illegal geometry for way 1194603596.
+Ignoring illegal geometry for way 1194603600.
+Ignoring illegal geometry for way 1219363517.
+Ignoring illegal geometry for way 1219363531.
+error building way geometry for way 1219370605: must at least contain two nodes
+Ignoring illegal geometry for way 1219370605.
+Ignoring illegal geometry for way 1219605396.
+Ignoring illegal geometry for way 1219605397.
+Ignoring illegal geometry for way 1327241983.
+Ignoring illegal geometry for way 1341813224.
+Ignoring illegal geometry for way 1343868648.
+error building way geometry for way 1347745475: must at least contain two nodes
+Ignoring illegal geometry for way 1347745475.
+error building way geometry for way 1347745479: must at least contain two nodes
+Ignoring illegal geometry for way 1347745479.
+Ignoring illegal geometry for way 1353727588.
+Ignoring illegal geometry for way 1353789905.
+Ignoring illegal geometry for way 1353789906.
+Ignoring illegal geometry for way 1353789929.
+Ignoring illegal geometry for way 1354279250.
+Ignoring illegal geometry for way 1354484580.
+Ignoring illegal geometry for way 1354484581.
+Ignoring illegal geometry for way 1354612632.
+Ignoring illegal geometry for way 1355816291.
+Ignoring illegal geometry for way 1355816292.
+error building way geometry for way 1361956729: must at least contain two nodes
+Ignoring illegal geometry for way 1361956729.
+Ignoring illegal geometry for way 1361962586.
+Ignoring illegal geometry for way 1361962589.
+error building way geometry for way 1381707590: must at least contain two nodes
+Ignoring illegal geometry for way 1381707590.
+Ignoring illegal geometry for way 1387072979.
+Ignoring illegal geometry for way 1387072980.
+Ignoring illegal geometry for way 1387072991.
+warning building way geometry for way 1387083679: contains node -44178988 twice
+error building way geometry for way 1387083679: must at least contain two different points
+Ignoring illegal geometry for way 1387083679.
+error building way geometry for way 1387348897: must at least contain two nodes
+Ignoring illegal geometry for way 1387348897.
+Ignoring illegal geometry for way 1387348898.
+Ignoring illegal geometry for way 1387348899.
+Ignoring illegal geometry for way 1387356841.
+Ignoring illegal geometry for way 1387361426.
+Ignoring illegal geometry for way 1387361429.
+Ignoring illegal geometry for way 1387596556.
+Ignoring illegal geometry for way 1388075294.
