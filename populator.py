@@ -21,12 +21,15 @@ class Populator:
         # First wave of migration
         if E > 0:
             self.t1 = int(0.1 * tmig)
-            self.wave_size = int(self.Nmig / E)
+            self.wave_sizes = [int(self.Nmig / E) for i in range(E)]
             self.tdelta = int(0.9 * tmig / E)
+
+            while sum(self.wave_sizes) < self.Nmig:
+                self.wave_sizes[random.randint(0, E-1)] += 1
         else:
             self.t1 = 1
             self.tdelta = 0
-            self.wave_size = self.Nmig
+            self.wave_sizes = [self.Nmig]
 
     def focalPoint(self, model):
         focalCandidates = []
@@ -81,7 +84,8 @@ class Populator:
 
     def migrantLocations(self, focal, model):
         locations = [focal]
-        while len(locations) < self.wave_size:
+        size = self.wave_sizes.pop()
+        while len(locations) < size:
             locations.append(self.bestNeighbour(model, focal, locations))
         return locations
 

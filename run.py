@@ -6,13 +6,13 @@ import sys
 
 def run(simId):
 
+    random.seed(simId)
+
     sim = Simulation()
 
     sim.images = False
 
-    sim.NatShare = random.choice([random.randint(70, 80)]) / 100.0
-
-    sim.E = random.choice([100])
+    sim.NatShare = random.choice([random.randint(20, 30), random.randint(70, 80)]) / 100.0
 
     sim.run(simId)
 

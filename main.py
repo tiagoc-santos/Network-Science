@@ -3,7 +3,7 @@ from network.lattice import OriginalLattice
 from model import *
 from populator import *
 import random
-from network.lisbon_geo import network
+from network import lisbon_geo
 
 
 class Simulation:
@@ -28,12 +28,20 @@ class Simulation:
 
         self.images = True
 
-    def run(self, number=1, seed=None):
-        model = SchellingModel(network=network, z=self.Z, toleranceDelta=self.toleranceDelta)
-        #model = SchellingModel(OriginalLattice(self.N, self.M), self.Z, self.toleranceDelta)
+    def run(self, number=1, seed=None, graph='lattice'):
+
+        if (graph == 'lattice'):
+            network=OriginalLattice(self.N, self.M)
+        elif (graph == 'lisbon'):
+            network=lisbon_geo.network
+        else:
+            network=OriginalLattice(self.N, self.M)
+
+        model = SchellingModel(network, self.Z, self.toleranceDelta)
         populator = Populator(self.PopDen, self.NatShare, self.E, self.N * self.M, 2, tmig=self.tmig)
 
-        random.seed(seed)
+        if seed is not None:
+            random.seed(seed)
 
         import os
 
