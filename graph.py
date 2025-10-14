@@ -13,10 +13,10 @@ color = {
 }
 
 names = {
-    'Tolerance for color 1': 'native',
-    'Tolerance for color 2': 'migrant',
-    'Segregation for color 1': 'native',
-    'Segregation for color 2': 'migrant',
+    'Tolerance for color 1': 'native tolerance',
+    'Tolerance for color 2': 'migrant tolerance',
+    'Segregation for color 1': 'segregation',
+    'Segregation for color 2': 'segregation',
 }
 
 def graph(csv_file, output=None, title='', tolerance=True, segregation=True):
@@ -42,7 +42,7 @@ def graph(csv_file, output=None, title='', tolerance=True, segregation=True):
 
     # === TOLERANCE ===
     if tolerance:
-        means = [{k: 1 - v} for d in extract(tol_cols, data) for k, v in d.items()]
+        means = [{k: 1 - v for k, v in d.items()} for d in extract(tol_cols, data)]
         allMeans.append(means)
 
         keys = sorted({k for d in means for k in d.keys()})
@@ -142,7 +142,7 @@ if __name__ == '__main__':
     #     output = '.'.join(output)
     #     graph(file, output)
 
-    title = "Mean tolerance level through time"
+    # title = "Mean tolerance level through time"
 
     for file in files:
         graph(file, segregation=False)
@@ -154,7 +154,7 @@ if __name__ == '__main__':
 
     meanGraph(f"tolerance_{final_output}.{ext}", title)
 
-    title = "Mean segregation through time"
+    # title = "Mean segregation through time"
     
     allMeans = []
 
