@@ -3,6 +3,7 @@ from network.lattice import OriginalLattice
 from model import *
 from populator import *
 import random
+from network.lisbon_geo import network
 
 
 class Simulation:
@@ -28,8 +29,8 @@ class Simulation:
         self.images = True
 
     def run(self, number=1, seed=None):
-
-        model = SchellingModel(OriginalLattice(self.N, self.M), self.Z, self.toleranceDelta)
+        model = SchellingModel(network=network, z=self.Z, toleranceDelta=self.toleranceDelta)
+        #model = SchellingModel(OriginalLattice(self.N, self.M), self.Z, self.toleranceDelta)
         populator = Populator(self.PopDen, self.NatShare, self.E, self.N * self.M, 2, tmig=self.tmig)
 
         random.seed(seed)
