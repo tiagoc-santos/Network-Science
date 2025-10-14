@@ -95,7 +95,7 @@ class OriginalLattice:
     def plot(self, agents):
         fig, axes = plt.subplots(1, 2, figsize=(12, 5))  # 1 row, 2 columns
 
-        cmap = mcolors.ListedColormap(["black", "lime", "darkblue"])
+        cmap = mcolors.ListedColormap(["white", "lime", "darkblue"])
         bounds = [0, 1, 2, 3]
         norm = mcolors.BoundaryNorm(bounds, cmap.N)
 
@@ -114,7 +114,7 @@ class OriginalLattice:
         ]
         im2 = axes[1].imshow(grid_tolerance, vmin=0.0, vmax=1.0, cmap="viridis")
         fig.colorbar(im2, ax=axes[1])
-        axes[1].set_title("Tolerance")
+        axes[1].set_title("Threshold")
 
     def show(self, agents):
         self.plot(agents)
