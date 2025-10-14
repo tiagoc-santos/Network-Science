@@ -27,9 +27,12 @@ class Simulation:
 
         self.images = True
 
-    def run(self, number=1):
+    def run(self, number=1, seed=None):
+
         model = SchellingModel(OriginalLattice(self.N, self.M), self.Z, self.toleranceDelta)
         populator = Populator(self.PopDen, self.NatShare, self.E, self.N * self.M, 2, tmig=self.tmig)
+
+        random.seed(seed)
 
         import os
 

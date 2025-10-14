@@ -124,21 +124,21 @@ class SchellingModel:
             # segregation index for each colour
             segregation = {}
             for color in [1, 2]:
-                segregation[color] = self.segregation_index(color)
+                segregation[color] = self.segregation_index()
             self.pastData.setdefault("segregation", []).append(segregation)
 
         return migration
     
-    def segregation_index(self, color):
-        agents = self.agents
+    def segregation_index(self):
+        agents = [0 if a.color == 2 else 1 for a in self.agents]
         nodes = self.occupied # non empty nodes
-        nodeSet = set(self.occupied)
+        nodeSet = set(nodes)
 
         if len(nodes) <= 1:
             return 0.0
 
         # --- 1. Color values for all agents (0 = blue, 1 = green)
-        c = np.array([agents[i].color for i in nodes])
+        c = np.array([agents[i] for i in nodes])
         c_bar = np.mean(c)  # mean color value (fraction of green agents)
 
         # --- 2. Compute spatial weight matrix and numerator
@@ -147,7 +147,7 @@ class SchellingModel:
         for i in nodes:
             for j in self.graph[i]:
                 if j in nodeSet and i != j:
-                    num += (agents[i].color - c_bar) * (agents[j].color - c_bar)
+                    num += (agents[i] - c_bar) * (agents[j] - c_bar)
                     W += 1.0
 
         if W == 0:
