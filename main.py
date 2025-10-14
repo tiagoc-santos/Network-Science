@@ -38,7 +38,7 @@ class Simulation:
             network=OriginalLattice(self.N, self.M)
 
         model = SchellingModel(network, self.Z, self.toleranceDelta)
-        populator = Populator(self.PopDen, self.NatShare, self.E, self.N * self.M, 2, tmig=self.tmig)
+        populator = Populator(self.PopDen, self.NatShare, self.E, network.graph.number_of_nodes(), 2, tmig=self.tmig)
 
         if seed is not None:
             random.seed(seed)
