@@ -35,14 +35,14 @@ def graph(csv_file, output=None, title='', tolerance=True, segregation=True):
             for col in columns:
                 s = tup[col].strip()
                 if s != "":
-                    floats[header[col]] = list(map(lambda f: 1 - float(f), s.split(":")))
+                    floats[header[col]] = list(map(float, s.split(":")))
             all_floats.append(floats)
         means = [{key: np.mean(v) for key, v in f.items()} for f in all_floats]
         return means
 
     # === TOLERANCE ===
     if tolerance:
-        means = extract(tol_cols, data)
+        means = [1- t for t in extract(tol_cols, data)]
         allMeans.append(means)
 
         keys = sorted({k for d in means for k in d.keys()})
