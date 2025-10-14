@@ -19,9 +19,9 @@ def run(simId):
 if __name__ == '__main__':
 
     # Number of runs
-    number = 5
+    number = int(sys.argv[1]) if len(sys.argv) > 1 else 5
 
-    simId = int(sys.argv[1]) if len(sys.argv) > 1 else 1 # Number of the first run
+    simId = 1
     while os.path.exists(f"runs/run{simId:03d}"):
         simId += 1
 

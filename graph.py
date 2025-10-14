@@ -42,7 +42,7 @@ def graph(csv_file, output=None, title='', tolerance=True, segregation=True):
 
     # === TOLERANCE ===
     if tolerance:
-        means = [1- t for t in extract(tol_cols, data)]
+        means = [{k: 1- v} for d in extract(tol_cols, data) for k, v in d.items()]
         allMeans.append(means)
 
         keys = sorted({k for d in means for k in d.keys()})
