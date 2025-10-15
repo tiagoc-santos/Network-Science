@@ -30,7 +30,11 @@ def graph(csv_file, output=None, title='', tolerance=True, segregation=True):
 
     def extract(columns, data):
         all_floats = []
+        i = 0
         for tup in data:
+            # i += 1
+            # if i % 10 == 1:
+            #     continue
             floats = {}
             for col in columns:
                 s = tup[col].strip()
@@ -89,7 +93,7 @@ def graph(csv_file, output=None, title='', tolerance=True, segregation=True):
             plt.savefig('/'.join(file_output))
             plt.close()
 
-def meanGraph(output, title=''):
+def meanGraph(output, title='', ylabel=''):
 
     ## Extract all unique keys
     keys = allMeans[0][-1].keys()
@@ -106,7 +110,7 @@ def meanGraph(output, title=''):
         
         for idx, i in enumerate(means):
             if len(i) != 0:
-                mean_val = np.mean(i)
+                mean_val = np.median(i)
                 std_err = np.std(i) / np.sqrt(len(i))  # Standard error
                 ci = 1.96 * std_err  # 95% confidence interval
                 
@@ -123,7 +127,7 @@ def meanGraph(output, title=''):
 
     # Add labels and legend
     plt.xlabel('Time')
-    plt.ylabel('Mean 1 - Threshold')
+    plt.ylabel(ylabel)
     plt.title(title)
     plt.legend()
     plt.grid(True)
@@ -168,7 +172,7 @@ if __name__ == '__main__':
     plt.savefig(f"tolerance_{final_output}_all.{ext}")
     plt.close()
 
-    meanGraph(f"tolerance_{final_output}.{ext}", title)
+    meanGraph(f"tolerance_{final_output}.{ext}", title=title, ylabel='Mean 1 - Threshold')
 
     # title = "Mean segregation through time"
     
@@ -182,6 +186,6 @@ if __name__ == '__main__':
     plt.savefig(f"moran_{final_output}_all.{ext}")
     plt.close()
 
-    meanGraph(f"moran_{final_output}.{ext}", title)
+    meanGraph(f"moran_{final_output}.{ext}", title=title, ylabel='Segregation')
 
 
