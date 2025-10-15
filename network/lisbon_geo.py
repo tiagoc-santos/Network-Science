@@ -53,6 +53,8 @@ class GeoNetwork:
             ax=axes[0],
             node_color=node_colors,
             cmap=cmap,
+            vmin = 0,
+            vmax = 2,
             node_size=10,
             edge_color="lightgray",
             with_labels=False
@@ -86,7 +88,7 @@ class GeoNetwork:
             plt.cm.ScalarMappable(cmap="viridis", norm=plt.Normalize(vmin=0, vmax=1)),
             ax=axes[1]
         )
-        axes[1].set_title("Tolerance")
+        axes[1].set_title("Threshold")
         axes[1].axis("off")
         fig.tight_layout()
         return fig
