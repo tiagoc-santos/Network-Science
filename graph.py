@@ -98,11 +98,29 @@ def meanGraph(output, title=''):
 
     # For each key, extract the values (use None if key is missing)
     for key in keys:
-        means = ([d.get(key, None) for d in i if d.get(key, None) is not None] for i in zip(*allMeans))
-        y_values = [np.median(i) if len(i) != 0 else None for i in means]
-
-        x_values = [i * 10 for i in range(len(y_values))]
+        means = [[d.get(key, None) for d in i if d.get(key, None) is not None] for i in zip(*allMeans)]
+        
+        # Calculate mean and confidence intervals
+        y_values = []
+        ci_lower = []
+        ci_upper = []
+        x_values = []
+        
+        for idx, i in enumerate(means):
+            if len(i) != 0:
+                mean_val = np.mean(i)
+                std_err = np.std(i) / np.sqrt(len(i))  # Standard error
+                ci = 1.96 * std_err  # 95% confidence interval
+                
+                y_values.append(mean_val)
+                ci_lower.append(mean_val - ci)
+                ci_upper.append(mean_val + ci)
+                x_values.append(idx * 10)
+        
         plt.plot(x_values, y_values, label=names[key], marker='o', color=color[key])
+
+        # Add confidence interval as shaded area
+        plt.fill_between(x_values, ci_lower, ci_upper, color=color[key], alpha=0.2)
     
 
     # Add labels and legend
