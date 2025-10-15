@@ -25,5 +25,5 @@ if __name__ == '__main__':
     while os.path.exists(f"runs/run{simId:03d}"):
         simId += 1
 
-    with Pool(processes=5) as pool:
+    with Pool(processes=8) as pool:
         pool.map(run, range(simId, simId+number))

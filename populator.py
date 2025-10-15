@@ -24,8 +24,9 @@ class Populator:
             self.wave_sizes = [int(self.Nmig / E) for i in range(E)]
             self.tdelta = int(0.9 * tmig / E)
 
-            while sum(self.wave_sizes) < self.Nmig:
-                self.wave_sizes[random.randint(0, E-1)] += 1
+            if E > 1:
+                while sum(self.wave_sizes) < self.Nmig - 1:
+                    self.wave_sizes[random.randint(0, E-1)] += 1
         else:
             self.t1 = 1
             self.tdelta = 0

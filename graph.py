@@ -92,9 +92,7 @@ def graph(csv_file, output=None, title='', tolerance=True, segregation=True):
 def meanGraph(output, title=''):
 
     ## Extract all unique keys
-    keys = set()
-    for d in allMeans[0]:
-        keys.update(d.keys())
+    keys = allMeans[0][-1].keys()
 
     # For each key, extract the values (use None if key is missing)
     for key in keys:

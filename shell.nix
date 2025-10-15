@@ -13,6 +13,7 @@ pkgs.mkShell {
       networkx
       matplotlib
       scipy
+      libpysal
     ]))
 
     # VSCode
