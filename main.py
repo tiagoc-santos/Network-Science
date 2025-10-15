@@ -34,6 +34,8 @@ class Simulation:
             network=OriginalLattice(self.N, self.M)
         elif (graph == 'lisbon'):
             network=lisbon_geo.network
+            num_nodes = network.graph.number_of_nodes()
+            self.z = random.randint(int(0.01*num_nodes),int(0.05*num_nodes))
         else:
             network=OriginalLattice(self.N, self.M)
 
