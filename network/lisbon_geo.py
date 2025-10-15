@@ -7,7 +7,7 @@ import numpy as np
 import matplotlib.colors as mcolors
 import geopandas
 
-shape_folder = Path("Lisbon.osm.shp/Lisbon-shp/shape")
+shape_folder = Path("Lisbon-shp/shape")
 points_shp = shape_folder / "places.shp"
 
 if not points_shp.exists():
@@ -16,7 +16,7 @@ if not points_shp.exists():
 nodes = geopandas.read_file(points_shp)
 coordinates = np.column_stack((nodes.geometry.x, nodes.geometry.y))
 
-k = min(10, len(coordinates) - 1)
+k = min(20, len(coordinates) - 1)
 dist = weights.KNN.from_array(coordinates, k=k)
 G = nx.Graph(dist.to_networkx())
 
@@ -83,7 +83,7 @@ class GeoNetwork:
             with_labels=False
         )
         plt.colorbar(
-            plt.cm.ScalarMappable(cmap="viridis", norm=plt.Normalize(vmin=min(tolerance_vals), vmax=max(tolerance_vals))),
+            plt.cm.ScalarMappable(cmap="viridis", norm=plt.Normalize(vmin=0, vmax=1)),
             ax=axes[1]
         )
         axes[1].set_title("Tolerance")

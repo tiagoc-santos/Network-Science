@@ -28,7 +28,7 @@ class Simulation:
 
         self.images = True
 
-    def run(self, number=1, seed=None, graph='lattice'):
+    def run(self, number=1, seed=None, graph='lisbon'):
 
         if (graph == 'lattice'):
             network=OriginalLattice(self.N, self.M)
