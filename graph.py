@@ -9,7 +9,8 @@ color = {
     'Tolerance for color 1': 'green',
     'Tolerance for color 2': 'blue',
     'Segregation for color 1': 'orange',
-    'Segregation for color 2': 'orange'
+    'Segregation for color 2': 'orange',
+    'Segregation': 'orange',
 }
 
 names = {
@@ -17,6 +18,7 @@ names = {
     'Tolerance for color 2': 'migrant tolerance',
     'Segregation for color 1': 'segregation',
     'Segregation for color 2': 'segregation',
+    'Segregation': 'segregation',
 }
 
 def graph(csv_file, output=None, title='', tolerance=True, segregation=True):
@@ -137,6 +139,10 @@ def meanGraph(output, title='', ylabel=''):
     plt.savefig(output)
     plt.close()
 
+def plot_degree(G): 
+    degrees = [G.degree(n) for n in G.nodes()]
+    plt.hist(degrees, bins=range(max(degrees)+1), align='left', color='skyblue', edgecolor='black')
+    plt.show()
 
 if __name__ == '__main__':
 
