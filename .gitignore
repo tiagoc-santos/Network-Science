@@ -1,7 +1,10 @@
 .envrc
 __pycache__
-runs
+runs*
 .venv/
 Area
 Chicago-shp
 NewYork-shp
+*.png
+*.zip
+*.csv

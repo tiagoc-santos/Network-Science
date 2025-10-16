@@ -114,4 +114,6 @@ def plot_degree(G):
     plt.hist(degrees, bins=range(max(degrees)+1), align='left', color='skyblue', edgecolor='black')
     plt.show()
 
-#plot_degree(G)
+
+if __name__ == '__main__':
+    plot_degree(G)
