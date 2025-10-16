@@ -122,9 +122,7 @@ class SchellingModel:
             self.pastData["tolerance"].append(tolerances)
 
             # segregation index for each colour
-            segregation = {}
-            for color in [1, 2]:
-                segregation[color] = self.segregation_index()
+            segregation = self.segregation_index()
             self.pastData.setdefault("segregation", []).append(segregation)
 
         return migration
@@ -188,7 +186,6 @@ class SchellingModel:
                     vals = tol_line.get(c, [])
                     file.write(":".join(f"{v:.3f}" for v in vals))
                     file.write(",")
-                for c in colors:
-                    file.write(f"{mor_line.get(c,0.0):.4f},")
+                file.write(f"{mor_line:.4f},")
                 file.write("\n")
 

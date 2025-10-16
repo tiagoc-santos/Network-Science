@@ -106,14 +106,10 @@ class GeoNetwork:
 # --- Create the network object for the model ---
 network = GeoNetwork(G, positions, nodes)
 
-num_nodes = len(network.graph.nodes)
-print("Number of nodes:", num_nodes)
-
-def plot_degree(G): 
-    degrees = [G.degree(n) for n in G.nodes()]
-    plt.hist(degrees, bins=range(max(degrees)+1), align='left', color='skyblue', edgecolor='black')
-    plt.show()
-
-
 if __name__ == '__main__':
-    plot_degree(G)
+    num_nodes = len(network.graph.nodes)
+    print("Number of nodes:", num_nodes)
+
+    degrees = [G.degree(n) for n in G.nodes()]
+    plt.hist(degrees, bins=range(min(degrees), max(degrees)+1), align='left', color='skyblue', edgecolor='black')
+    plt.show()
