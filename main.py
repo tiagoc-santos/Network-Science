@@ -107,7 +107,7 @@ class Simulation:
             iterateN(self.tmax)
 
 
-        csv_file = f"{runFolder}/Z{self.Z}PD{int(self.PopDen * 100)}N{int(100*self.NatShare)}E{self.E}df{self.toleranceDelta:.2e}L2D.csv"
+        csv_file = f"{runFolder}/Z{self.Z}PD{int(self.PopDen * 100)}N{int(100*self.NatShare)}E{self.E}df{self.toleranceDelta:.2e}{graph}.csv"
         model.dataToCSV(csv_file)
 
         import graph

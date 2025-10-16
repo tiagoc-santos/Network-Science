@@ -29,6 +29,7 @@ if __name__ == '__main__':
     if not graph in allowed_graphs:
         print(f"Error: {graph} is not one of the available graphs:")
         print(allowed_graphs)
+        exit(1)
 
     simId = 1
     while os.path.exists(f"runs/run{simId:03d}"):
