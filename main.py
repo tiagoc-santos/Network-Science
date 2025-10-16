@@ -4,7 +4,7 @@ from model import *
 from populator import *
 import random
 from network import lisbon_geo
-
+from network import newyork_geo
 
 class Simulation:
     def __init__(self):
@@ -28,12 +28,16 @@ class Simulation:
 
         self.images = True
 
-    def run(self, number=1, seed=None, graph='lisbon'):
+    def run(self, number=1, seed=None, graph='newyork'):
 
         if (graph == 'lattice'):
             network=OriginalLattice(self.N, self.M)
         elif (graph == 'lisbon'):
             network=lisbon_geo.network
+            num_nodes = network.graph.number_of_nodes()
+            self.z = random.randint(int(0.01*num_nodes),int(0.05*num_nodes))
+        elif (graph == 'newyork'):
+            network= newyork_geo.network
             num_nodes = network.graph.number_of_nodes()
             self.z = random.randint(int(0.01*num_nodes),int(0.05*num_nodes))
         else:

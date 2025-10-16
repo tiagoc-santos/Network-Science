@@ -20,7 +20,7 @@ k = min(20, len(coordinates) - 1)
 dist = weights.KNN.from_array(coordinates, k=k)
 G = nx.Graph(dist.to_networkx())
 
-for u, v, data in G.edges(data=True):
+for _, _, data in G.edges(data=True):
     data.clear()
 
 #save node positions
