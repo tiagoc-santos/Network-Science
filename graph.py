@@ -112,7 +112,7 @@ def meanGraph(output, title='', ylabel=''):
         
         for idx, i in enumerate(means):
             if len(i) != 0:
-                mean_val = np.median(i)
+                mean_val = np.mean(i)
                 std_err = np.std(i) / np.sqrt(len(i))  # Standard error
                 ci = 1.96 * std_err  # 95% confidence interval
                 
