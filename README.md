@@ -24,4 +24,9 @@ python run.py 200 lattice
 
 Parameters can be further edited in `run.py` or `main.py`.
 
+## Results
+Results and further discussion can be found in the accompanying paper [here](A_Schelling_Model_with_Adaptive_Tolerance_Applied_to_Modern_Cities.pdf).
 
+## Final Grade
+
+- 19.2/20
